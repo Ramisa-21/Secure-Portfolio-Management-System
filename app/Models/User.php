@@ -21,13 +21,14 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'profile_picture',
         'public_key',
         'private_key',
         'skills',
         'experience',
         'ecc_public_key',
         'ecc_private_key',
-        'data_mac', // ✅ ADD THIS
+        'data_mac', 
     ];
     /**
      * The attributes that should be hidden for serialization.

@@ -23,7 +23,7 @@ class UserLoginController extends Controller
         return view('auth.user_login');
     }
 
-    // 🔐 LOGIN (per-user key)
+    //  LOGIN (per-user key)
     public function login(Request $request)
     {
         // Validate input
@@ -48,13 +48,13 @@ class UserLoginController extends Controller
 
             // Match email + password
             if ($decryptedEmail === $request->email && Hash::check($request->password, $user->password)) {
-                        // 🔥 Generate OTP
+                        //  Generate OTP
                 $otp = rand(100000, 999999);
 
-                // 🔥 Generate secure token
+                //  Generate secure token
                 $token = bin2hex(random_bytes(16));
 
-                // 🔥 Store in session (NOT DB)
+                //  Store in session (NOT DB)
                 session([
                     '2fa_user_id' => $user->id,
                     '2fa_otp' => $otp,
@@ -113,7 +113,7 @@ class UserLoginController extends Controller
         return view('auth.user_register');
     }
 
-    // 🔐 REGISTER (per-user key)
+    //  REGISTER (per-user key)
     public function register(Request $request)
     {
         // ✅ Step 1: Validate FIRST
@@ -127,19 +127,19 @@ class UserLoginController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
-        // 🔑 Step 2: Generate keys for THIS user
+        //  Step 2: Generate keys for THIS user
         $keys = KeyManager::generateKeys();
         $public = $keys['public'];
         $private = $keys['private'];
         $eccKeys = KeyManager::generateECCKeys();
         // dd($eccKeys);
-        // 🔐 Step 3: Encrypt data
+        //  Step 3: Encrypt data
         $encryptedName = RSA::encrypt($request->name, $public[0], $public[1]);
         $encryptedEmail = RSA::encrypt($request->email, $public[0], $public[1]);
         
         $secret = config('app.key');
 
-        // 🔐 Create data string (same as verifyMac)
+        //  Create data string (same as verifyMac)
         $dataString =
             '' .  // bio
             '' .  // skills
@@ -149,7 +149,7 @@ class UserLoginController extends Controller
         $dataMac = hash_hmac('sha256', $dataString, $secret);
         
 
-        // 💾 Step 4: Store everything
+        //  Step 4: Store everything
 
         $user = User::create([
 

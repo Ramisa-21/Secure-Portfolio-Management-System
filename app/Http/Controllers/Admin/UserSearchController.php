@@ -16,7 +16,7 @@ class UserSearchController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | 🔍 Show Search Page
+    |  Show Search Page
     |--------------------------------------------------------------------------
     */
     public function index()
@@ -28,14 +28,14 @@ class UserSearchController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 🔍 Handle User Search
+    |  Handle User Search
     |--------------------------------------------------------------------------
     */
     public function search(Request $request)
     {
         /*
         |--------------------------------------------------------------------------
-        | ✅ Validation
+        |  Validation
         |--------------------------------------------------------------------------
         */
         $request->validate([
@@ -49,7 +49,7 @@ class UserSearchController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 👥 Get All Users
+        |  Get All Users
         |--------------------------------------------------------------------------
         */
         $users = User::all();
@@ -60,7 +60,7 @@ class UserSearchController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | 🔑 Get RSA Key
+                |  Get RSA Key
                 |--------------------------------------------------------------------------
                 */
                 $key = UserRSAKey::where(
@@ -79,7 +79,7 @@ class UserSearchController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | 🔓 Decrypt Name
+                |  Decrypt Name
                 |--------------------------------------------------------------------------
                 */
                 $private = KeyManager::unprotectPrivateKey(
@@ -94,7 +94,7 @@ class UserSearchController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | ✅ Match Found
+                |  Match Found
                 |--------------------------------------------------------------------------
                 */
                 if (
@@ -118,7 +118,7 @@ class UserSearchController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | ❌ User Not Found
+        |  User Not Found
         |--------------------------------------------------------------------------
         */
         return back()->with(
@@ -129,7 +129,7 @@ class UserSearchController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ✏ Edit User
+    |  Edit User
     |--------------------------------------------------------------------------
     */
     public function editUser(User $user)
@@ -138,7 +138,7 @@ class UserSearchController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔑 Get Correct RSA Key
+            |  Get Correct RSA Key
             |--------------------------------------------------------------------------
             */
             $key = UserRSAKey::where(
@@ -161,7 +161,7 @@ class UserSearchController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔓 Decrypt User Data
+            |  Decrypt User Data
             |--------------------------------------------------------------------------
             */
             $private = KeyManager::unprotectPrivateKey(
@@ -196,7 +196,7 @@ class UserSearchController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ❌ Delete User
+    |  Delete User
     |--------------------------------------------------------------------------
     */
     public function deleteUser(User $user)

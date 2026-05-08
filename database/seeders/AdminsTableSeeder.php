@@ -11,15 +11,15 @@ class AdminsTableSeeder extends Seeder
 {
     public function run()
     {
-        // 🔑 Generate RSA keys
+        //  Generate RSA keys
         $keys = KeyManager::generateKeys();
         $public = $keys['public'];
         $private = $keys['private'];
 
-        // 🔐 Encrypt email using RSA
+        //  Encrypt email using RSA
         $encryptedEmail = RSA::encrypt('shahriarrrz@gmail.com', $public[0], $public[1]);
 
-        // 💾 Store admin
+        //  Store admin
         Admin::create([
             'name' => RSA::encrypt('Shahriar Arko', $public[0], $public[1]),
             'email' => $encryptedEmail,

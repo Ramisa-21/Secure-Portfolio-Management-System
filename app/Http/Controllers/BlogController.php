@@ -35,14 +35,14 @@ class BlogController extends Controller
 
         $user = Auth::user();
 
-        // 🔑 Get ACTIVE RSA key
+        //  Get ACTIVE RSA key
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('is_active', true)
             ->first();
 
         $public = json_decode($key->public_key, true);
 
-        // 🔐 Encrypt data
+        //  Encrypt data
         $blog->title = RSA::encrypt(
             $request->title,
             $public[0],
@@ -71,7 +71,7 @@ class BlogController extends Controller
             )
             : null;
 
-        // 🖼 Upload image
+        //  Upload image
         if ($request->hasFile('image')) {
 
             $path = $request->file('image')
@@ -80,7 +80,7 @@ class BlogController extends Controller
             $blog->image = $path;
         }
 
-        // 🔑 Save RSA key version used
+        //  Save RSA key version used
         $blog->key_version = $key->version;
 
         $blog->save();
@@ -96,7 +96,7 @@ class BlogController extends Controller
 
         $user = Auth::user();
 
-        // 🔑 Get correct RSA key version
+        //  Get correct RSA key version
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('version', $blog->key_version)
             ->first();
@@ -105,7 +105,7 @@ class BlogController extends Controller
             $key->private_key
         );
 
-        // 🔓 Decrypt data
+        //  Decrypt data
         $blog->title = RSA::decrypt(
             $blog->title,
             $private[0],
@@ -154,14 +154,14 @@ class BlogController extends Controller
 
         $user = Auth::user();
 
-        // 🔑 Get ACTIVE RSA key
+        //  Get ACTIVE RSA key
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('is_active', true)
             ->first();
 
         $public = json_decode($key->public_key, true);
 
-        // 🔐 Encrypt updated data
+        //  Encrypt updated data
         $blog->title = RSA::encrypt(
             $request->title,
             $public[0],
@@ -190,7 +190,7 @@ class BlogController extends Controller
             )
             : null;
 
-        // 🖼 Update image
+        //  Update image
         if ($request->hasFile('image')) {
 
             if (
@@ -222,7 +222,7 @@ class BlogController extends Controller
 
         $user = Auth::user();
 
-        // 🔑 Get correct RSA key version
+        //  Get correct RSA key version
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('version', $blog->key_version)
             ->first();
@@ -233,7 +233,7 @@ class BlogController extends Controller
 
         try {
 
-            // 🔓 Decrypt data
+            //  Decrypt data
             $blog->title = RSA::decrypt(
                 $blog->title,
                 $private[0],

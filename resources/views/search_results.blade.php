@@ -184,13 +184,13 @@ function openCommentModal(userId) {
 
     let modal = document.getElementById('commentModal');
     modal.style.display = 'block';
-    modal.style.pointerEvents = 'auto'; // ✅ enable only when open
+    modal.style.pointerEvents = 'auto'; 
 }
 
 function closeModal() {
     let modal = document.getElementById('commentModal');
     modal.style.display = 'none';
-    modal.style.pointerEvents = 'none'; // ✅ disable blocking
+    modal.style.pointerEvents = 'none'; 
 }
 </script>
 

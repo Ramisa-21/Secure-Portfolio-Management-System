@@ -19,7 +19,7 @@ class UserManagementController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | 🔑 Get Correct RSA Private Key
+    |  Get Correct RSA Private Key
     |--------------------------------------------------------------------------
     */
     private function getPrivateKey($user, $version = null)
@@ -42,7 +42,7 @@ class UserManagementController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 🔑 Get Active RSA Public Key
+    |  Get Active RSA Public Key
     |--------------------------------------------------------------------------
     */
     private function getPublicKey($user)
@@ -66,7 +66,7 @@ class UserManagementController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 👥 Show Users
+    |  Show Users
     |--------------------------------------------------------------------------
     */
     public function index()
@@ -111,7 +111,7 @@ class UserManagementController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ➕ Add User
+    |  Add User
     |--------------------------------------------------------------------------
     */
     public function store(Request $request)
@@ -124,7 +124,7 @@ class UserManagementController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔑 Generate RSA Keys
+        |  Generate RSA Keys
         |--------------------------------------------------------------------------
         */
         $rsa = RSA::generateKeys();
@@ -135,7 +135,7 @@ class UserManagementController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔐 Encrypt User Data
+        |  Encrypt User Data
         |--------------------------------------------------------------------------
         */
         $encryptedName = RSA::encrypt(
@@ -152,7 +152,7 @@ class UserManagementController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 👤 Create User
+        |  Create User
         |--------------------------------------------------------------------------
         */
         $user = User::create([
@@ -170,7 +170,7 @@ class UserManagementController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔑 Store RSA Keys
+        |  Store RSA Keys
         |--------------------------------------------------------------------------
         */
         UserRSAKey::create([
@@ -220,7 +220,7 @@ class UserManagementController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔑 Get ACTIVE RSA Key
+            |  Get ACTIVE RSA Key
             |--------------------------------------------------------------------------
             */
             $keyData = $this->getPublicKey($user);
@@ -237,7 +237,7 @@ class UserManagementController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔐 Encrypt Updated Data
+            |  Encrypt Updated Data
             |--------------------------------------------------------------------------
             */
             $user->name = RSA::encrypt(
@@ -254,7 +254,7 @@ class UserManagementController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔑 Save New Key Version
+            |  Save New Key Version
             |--------------------------------------------------------------------------
             */
             $user->key_version =
@@ -287,7 +287,7 @@ class UserManagementController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ❌ Delete User
+    |  Delete User
     |--------------------------------------------------------------------------
     */
     public function destroy($id)
@@ -306,7 +306,7 @@ class UserManagementController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 📄 Download Form
+    |  Download Form
     |--------------------------------------------------------------------------
     */
     public function showDownloadForm()
@@ -318,7 +318,7 @@ class UserManagementController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 📥 Download Portfolio PDF
+    |  Download Portfolio PDF
     |--------------------------------------------------------------------------
     */
     public function downloadPortfolioByName(
@@ -338,7 +338,7 @@ class UserManagementController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | 🔑 Get Correct RSA Key
+                |  Get Correct RSA Key
                 |--------------------------------------------------------------------------
                 */
                 $private = $this->getPrivateKey(
@@ -351,7 +351,7 @@ class UserManagementController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | 🔓 Decrypt User
+                |  Decrypt User
                 |--------------------------------------------------------------------------
                 */
                 $decryptedName = RSA::decrypt(
@@ -362,7 +362,7 @@ class UserManagementController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | ✅ Match User
+                |  Match User
                 |--------------------------------------------------------------------------
                 */
                 if (
@@ -382,7 +382,7 @@ class UserManagementController extends Controller
 
                     /*
                     |--------------------------------------------------------------------------
-                    | 🔓 Decrypt Projects
+                    |  Decrypt Projects
                     |--------------------------------------------------------------------------
                     */
                     foreach ($user->projects as $project) {
@@ -420,7 +420,7 @@ class UserManagementController extends Controller
 
                     /*
                     |--------------------------------------------------------------------------
-                    | 🔓 Decrypt Blogs
+                    |  Decrypt Blogs
                     |--------------------------------------------------------------------------
                     */
                     foreach ($user->blogs as $blog) {
@@ -469,7 +469,7 @@ class UserManagementController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | ❌ User Not Found
+        |  User Not Found
         |--------------------------------------------------------------------------
         */
         if (!$matchedUser) {
@@ -482,7 +482,7 @@ class UserManagementController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 📄 Generate PDF
+        |  Generate PDF
         |--------------------------------------------------------------------------
         */
         $pdf = PDF::loadView(

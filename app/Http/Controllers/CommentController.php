@@ -15,7 +15,7 @@ class CommentController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | 💬 Store Comment
+    |  Store Comment
     |--------------------------------------------------------------------------
     */
     public function store(Request $request)
@@ -27,7 +27,7 @@ class CommentController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 👤 Sender & Receiver
+        |  Sender & Receiver
         |--------------------------------------------------------------------------
         */
         $receiver = User::findOrFail($request->user_id);
@@ -36,7 +36,7 @@ class CommentController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔑 Get Receiver ACTIVE RSA Key
+        |  Get Receiver ACTIVE RSA Key
         |--------------------------------------------------------------------------
         */
         $key = UserRSAKey::where('user_id', $receiver->id)
@@ -55,7 +55,7 @@ class CommentController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔐 RSA Encrypt
+        |  RSA Encrypt
         |--------------------------------------------------------------------------
         */
         $encrypted = RSA::encrypt(
@@ -66,7 +66,7 @@ class CommentController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | ✍️ ECC Sign
+        |  ECC Sign
         |--------------------------------------------------------------------------
         */
         $eccPrivate = KeyManager::unprotectECCPrivateKey(
@@ -82,7 +82,7 @@ class CommentController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 💾 Store Comment
+        |  Store Comment
         |--------------------------------------------------------------------------
         */
         Comment::create([
@@ -118,7 +118,7 @@ class CommentController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 📥 Inbox
+    |  Inbox
     |--------------------------------------------------------------------------
     */
     public function inbox()
@@ -136,7 +136,7 @@ class CommentController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔑 Get Correct RSA Version
+            |  Get Correct RSA Version
             |--------------------------------------------------------------------------
             */
             $key = UserRSAKey::where('user_id', $user->id)
@@ -157,7 +157,7 @@ class CommentController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔓 Decrypt Comment
+            |  Decrypt Comment
             |--------------------------------------------------------------------------
             */
             try {
@@ -170,7 +170,7 @@ class CommentController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | ✍️ Verify ECC Signature
+                |  Verify ECC Signature
                 |--------------------------------------------------------------------------
                 */
                 $sender = User::find($comment->sender_id);

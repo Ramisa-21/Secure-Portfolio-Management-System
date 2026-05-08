@@ -22,7 +22,7 @@ class UserDashboardController extends Controller
     {
         $user = Auth::user()->fresh();
         (new UserProfileController)->verifyMac($user);
-        // 🔑 Get user's private key
+        //  Get user's private key
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('version', $user->key_version)
             ->first();
@@ -31,7 +31,7 @@ class UserDashboardController extends Controller
             $key->private_key
         );
 
-        // 🔓 Decrypt data BEFORE sending to view
+        //  Decrypt data BEFORE sending to view
         $user->name = RSA::decrypt($user->name, $private[0], $private[1]);
         $user->email = RSA::decrypt($user->email, $private[0], $private[1]);
         $user->bio = $user->bio ? RSA::decrypt($user->bio, $private[0], $private[1]) : null;
@@ -85,10 +85,10 @@ class UserDashboardController extends Controller
     // {
     //     $user = User::findOrFail($userId);
 
-    //     // 🔑 Get private key
+    //     //  Get private key
     //     $private = json_decode(decrypt($user->private_key));
 
-    //     // 🔓 Decrypt everything
+    //     //  Decrypt everything
     //     $user->name = RSA::decrypt($user->name, $private[0], $private[1]);
     //     $user->email = RSA::decrypt($user->email, $private[0], $private[1]);
 

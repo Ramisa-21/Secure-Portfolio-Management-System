@@ -13,7 +13,7 @@ class PublicProfileController extends Controller
     {
         /*
         |--------------------------------------------------------------------------
-        | 🔑 Get Correct RSA Key Version
+        |  Get Correct RSA Key Version
         |--------------------------------------------------------------------------
         */
         $key = UserRSAKey::where('user_id', $user->id)
@@ -30,7 +30,7 @@ class PublicProfileController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔓 Decrypt Projects
+        |  Decrypt Projects
         |--------------------------------------------------------------------------
         */
         foreach ($user->projects as $project) {
@@ -93,7 +93,7 @@ class PublicProfileController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔓 Decrypt Blogs
+        |  Decrypt Blogs
         |--------------------------------------------------------------------------
         */
         foreach ($user->blogs as $blog) {
@@ -150,7 +150,7 @@ class PublicProfileController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔓 Decrypt User Profile
+        |  Decrypt User Profile
         |--------------------------------------------------------------------------
         */
         try {

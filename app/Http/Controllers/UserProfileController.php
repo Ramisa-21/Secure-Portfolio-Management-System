@@ -64,14 +64,14 @@ class UserProfileController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 🔐 Verify MAC (Integrity Check)
+    |  Verify MAC (Integrity Check)
     |--------------------------------------------------------------------------
     */
     public function verifyMac($user)
     {
         $secret = config('app.key');
 
-        // 🔴 use ORIGINAL encrypted values
+        //  use ORIGINAL encrypted values
         $dataString =
             ($user->getOriginal('bio') ?? '') .
             ($user->getOriginal('skills') ?? '') .
@@ -90,17 +90,17 @@ class UserProfileController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ✏ Edit Profile
+    |  Edit Profile
     |--------------------------------------------------------------------------
     */
     public function edit()
     {
         $user = auth()->user();
 
-        // 🔐 Verify MAC
+        //  Verify MAC
         $this->verifyMac($user);
 
-        // 🔓 Decrypt
+        //  Decrypt
         $user = $this->decryptUserData($user);
 
         return view('profile.edit', compact('user'));
@@ -108,17 +108,17 @@ class UserProfileController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 👁 Full Profile View
+    |  Full Profile View
     |--------------------------------------------------------------------------
     */
     public function fullView()
     {
         $user = auth()->user();
 
-        // 🔐 Verify MAC
+        //  Verify MAC
         $this->verifyMac($user);
 
-        // 🔓 Decrypt
+        //  Decrypt
         $user = $this->decryptUserData($user);
 
         return view('profile.edit_full', compact('user'));
@@ -126,7 +126,7 @@ class UserProfileController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 🔄 Update Profile
+    |  Update Profile
     |--------------------------------------------------------------------------
     */
     public function update(Request $request)
@@ -142,14 +142,14 @@ class UserProfileController extends Controller
             'experience' => 'nullable|string|max:1000',
         ]);
 
-        // 🔑 Get ACTIVE RSA key
+        //  Get ACTIVE RSA key
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('is_active', true)
             ->first();
 
         $public = json_decode($key->public_key, true);
 
-        // 🔐 Encrypt data
+        //  Encrypt data
         $user->name = RSA::encrypt(
             $request->name,
             $public[0],
@@ -190,7 +190,7 @@ class UserProfileController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔐 Generate MAC
+        |  Generate MAC
         |--------------------------------------------------------------------------
         */
         $secret = config('app.key');
@@ -207,7 +207,7 @@ class UserProfileController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🖼 Handle Profile Picture
+        |  Handle Profile Picture
         |--------------------------------------------------------------------------
         */
         if ($request->hasFile('profile_picture')) {
@@ -225,7 +225,7 @@ class UserProfileController extends Controller
             $user->profile_picture = $path;
         }
 
-        // 🔑 IMPORTANT:
+        //  IMPORTANT:
         // Save RSA key version used
         $user->key_version = $key->version;
 
@@ -241,7 +241,7 @@ class UserProfileController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 🔑 Change Password
+    |  Change Password
     |--------------------------------------------------------------------------
     */
     public function updatePassword(Request $request)

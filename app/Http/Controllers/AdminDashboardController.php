@@ -17,7 +17,7 @@ class AdminDashboardController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | 🔑 Get Correct RSA Private Key
+    |  Get Correct RSA Private Key
     |--------------------------------------------------------------------------
     */
     private function getPrivateKey($user, $version = null)
@@ -40,7 +40,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 🔑 Get Active RSA Public Key
+    |  Get Active RSA Public Key
     |--------------------------------------------------------------------------
     */
     private function getPublicKey($user)
@@ -64,7 +64,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 📊 Admin Dashboard
+    |  Admin Dashboard
     |--------------------------------------------------------------------------
     */
     public function index()
@@ -141,7 +141,7 @@ class AdminDashboardController extends Controller
     }
     /*
     |--------------------------------------------------------------------------
-    | 👤 View Admin Profile
+    |  View Admin Profile
     |--------------------------------------------------------------------------
     */
     public function viewProfile()
@@ -152,7 +152,7 @@ class AdminDashboardController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔓 Decrypt Admin Data
+            |  Decrypt Admin Data
             |--------------------------------------------------------------------------
             */
             $private = KeyManager::unprotectPrivateKey(
@@ -196,7 +196,7 @@ class AdminDashboardController extends Controller
 
         /*
     |--------------------------------------------------------------------------
-    | 🚀 Projects List
+    |  Projects List
     |--------------------------------------------------------------------------
     */
     public function projects()
@@ -280,7 +280,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ✏ Edit Project
+    |  Edit Project
     |--------------------------------------------------------------------------
     */
     public function editProject($id)
@@ -357,7 +357,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 💾 Update Project
+    |  Update Project
     |--------------------------------------------------------------------------
     */
     public function updateProject(Request $request, $id)
@@ -452,7 +452,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ❌ Delete Project
+    |  Delete Project
     |--------------------------------------------------------------------------
     */
     public function deleteProject($id)
@@ -470,7 +470,7 @@ class AdminDashboardController extends Controller
     }
     /*
     |--------------------------------------------------------------------------
-    | ✏ Edit Admin Profile
+    |  Edit Admin Profile
     |--------------------------------------------------------------------------
     */
     public function editProfile()
@@ -481,7 +481,7 @@ class AdminDashboardController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔓 Decrypt Admin Data
+            |  Decrypt Admin Data
             |--------------------------------------------------------------------------
             */
             $private = KeyManager::unprotectPrivateKey(
@@ -525,7 +525,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 📝 Blogs List
+    |  Blogs List
     |--------------------------------------------------------------------------
     */
     public function blogs()
@@ -599,7 +599,7 @@ class AdminDashboardController extends Controller
     }
     /*
     |--------------------------------------------------------------------------
-    | 💾 Update Admin Profile
+    |  Update Admin Profile
     |--------------------------------------------------------------------------
     */
     public function updateProfile(Request $request)
@@ -624,7 +624,7 @@ class AdminDashboardController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔑 Get Admin PUBLIC Key
+            |  Get Admin PUBLIC Key
             |--------------------------------------------------------------------------
             */
             $public = json_decode(
@@ -634,7 +634,7 @@ class AdminDashboardController extends Controller
 
             /*
             |--------------------------------------------------------------------------
-            | 🔐 Encrypt Using PUBLIC KEY
+            |  Encrypt Using PUBLIC KEY
             |--------------------------------------------------------------------------
             */
             $admin->name = RSA::encrypt(
@@ -677,7 +677,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ✏ Edit Blog
+    |  Edit Blog
     |--------------------------------------------------------------------------
     */
     public function editBlog($id)
@@ -740,7 +740,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | 💾 Update Blog
+    |  Update Blog
     |--------------------------------------------------------------------------
     */
     public function updateBlog(Request $request, $id)
@@ -825,7 +825,7 @@ class AdminDashboardController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | ❌ Delete Blog
+    |  Delete Blog
     |--------------------------------------------------------------------------
     */
     public function deleteBlog($id)

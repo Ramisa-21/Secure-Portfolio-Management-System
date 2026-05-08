@@ -1,4 +1,7 @@
 @extends('layouts.app')
+@php
+    use Illuminate\Support\Facades\Storage;
+@endphp
 
 @section('body-class', 'dashboard-page')
 
@@ -74,7 +77,7 @@
                         <a href="{{ $project->live_demo_link }}" target="_blank">Live Demo</a>
                     @endif
 
-                    <!-- ✅ ADD THIS -->
+                    
                     <a href="{{ route('project.edit', $project->id) }}" 
                         style="display:block; margin-top:8px; color:#4ea8ff;">
                              Edit Project
@@ -107,7 +110,7 @@
                         <a href="{{ $blog->external_link }}" target="_blank">External Link</a>
                     @endif
 
-                    <!-- ✅ ADD THIS -->
+                
                     <a href="{{ route('blog.edit', $blog->id) }}" 
                     style="display:block; margin-top:8px; color:#4ea8ff;">
                     ✏️ Edit Blog
@@ -116,7 +119,7 @@
                 </div>
             @endforeach
 
-            <!-- + New Blog Card -->
+            
             <div class="blog-card new-blog-card" id="newBlogCard">
                 <h4>+ New Blog</h4>
             </div>
@@ -127,11 +130,18 @@
     <div class="dashboard-sidebar">
         <div class="profile-panel">
             @if($user->profile_picture)
+
             <img
-                src="{{ asset('storage/'.$user->profile_picture) }}?v={{ optional($user->updated_at)->timestamp }}"
+                src="{{ Storage::url($user->profile_picture) }}?v={{ time() }}"
                 alt="{{ $user->name }}"
-                style="width:120px;height:120px;border-radius:50%;object-fit:cover;"
+                style="
+                    width:120px;
+                    height:120px;
+                    border-radius:50%;
+                    object-fit:cover;
+                "
             >
+
             @else
             <img src="{{ asset('images/default-avatar.png') }}"
                 style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
@@ -235,8 +245,6 @@
             <textarea name="description" placeholder="Project Description" required></textarea>
             <input type="text" name="technology_tags" placeholder="Technologies (comma separated)" required>
             <input type="file" name="image" required>
-            <input type="url" name="github_link" placeholder="GitHub Link">
-            <input type="url" name="live_demo_link" placeholder="Live Demo Link">
             <button type="submit">Upload Project</button>
         </form>
         <button id="closeModalBtn">Close</button>

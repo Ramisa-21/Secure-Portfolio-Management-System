@@ -8,7 +8,7 @@ class Comment extends Model
 {
     /*
     |--------------------------------------------------------------------------
-    | ✅ Mass Assignable Fields
+    |  Mass Assignable Fields
     |--------------------------------------------------------------------------
     */
     protected $fillable = [
@@ -38,7 +38,7 @@ class Comment extends Model
 
     /*
     |--------------------------------------------------------------------------
-    | 👤 Sender
+    |  Sender
     |--------------------------------------------------------------------------
     */
     public function sender()
@@ -51,7 +51,7 @@ class Comment extends Model
 
     /*
     |--------------------------------------------------------------------------
-    | 👤 Receiver
+    |  Receiver
     |--------------------------------------------------------------------------
     */
     public function receiver()
@@ -64,7 +64,7 @@ class Comment extends Model
 
     /*
     |--------------------------------------------------------------------------
-    | 👤 Old Compatibility Relationship
+    |  Old Compatibility Relationship
     |--------------------------------------------------------------------------
     */
     public function commenter()

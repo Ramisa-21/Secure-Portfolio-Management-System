@@ -25,31 +25,31 @@ class AdminLoginController extends Controller
 
         foreach ($admins as $admin) {
 
-            // 🔓 decrypt private key
+            //  decrypt private key
             $private = KeyManager::unprotectPrivateKey($admin->private_key);
 
-            // 🔓 decrypt email
+            //  decrypt email
             $decryptedEmail = RSA::decrypt($admin->email, $private[0], $private[1]);
 
-        // ✅ check credentials
+        //  check credentials
             if ($decryptedEmail === $request->email && Hash::check($request->password, $admin->password)) {
-                        // ✅ generate OTP
+                        //  generate OTP
                 $otp = rand(100000, 999999);
 
-                // ⏱ expiry = 1 minute
+                //  expiry = 1 minute
                 $expiry = now()->addMinute();
 
-                // 💾 store in session
+                //  store in session
                 session([
                     'admin_otp' => $otp,
                     'admin_otp_expiry' => $expiry,
                     'admin_2fa_user' => $admin
                 ]);
 
-                // 📧 send email
+                //  send email
                 \Mail::to($decryptedEmail)->send(new \App\Mail\OtpMail($otp));
 
-                // 🔁 redirect to 2FA page
+                //  redirect to 2FA page
                 return redirect()->route('admin.2fa.form');
             }
         }

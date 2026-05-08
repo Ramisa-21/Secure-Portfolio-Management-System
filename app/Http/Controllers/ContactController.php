@@ -16,7 +16,7 @@ class ContactController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | 📥 Inbox
+    |  Inbox
     |--------------------------------------------------------------------------
     */
     public function inbox()
@@ -25,7 +25,7 @@ class ContactController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 📩 Get Received Comments
+        |  Get Received Comments
         |--------------------------------------------------------------------------
         */
         $messages = Comment::where(
@@ -37,7 +37,7 @@ class ContactController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 🔓 Decrypt Messages
+        |  Decrypt Messages
         |--------------------------------------------------------------------------
         */
         foreach ($messages as $message) {
@@ -46,7 +46,7 @@ class ContactController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | 🔑 Get Receiver RSA Key
+                |  Get Receiver RSA Key
                 |--------------------------------------------------------------------------
                 */
                 $key = UserRSAKey::where('user_id', $user->id)
@@ -67,7 +67,7 @@ class ContactController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | 🔓 RSA Decrypt Message
+                |  RSA Decrypt Message
                 |--------------------------------------------------------------------------
                 */
                 $decrypted = RSA::decrypt(
@@ -87,7 +87,7 @@ class ContactController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | 🔑 Sender RSA Key
+                |  Sender RSA Key
                 |--------------------------------------------------------------------------
                 */
                 $senderKey = UserRSAKey::where(
@@ -109,7 +109,7 @@ class ContactController extends Controller
 
                     /*
                     |--------------------------------------------------------------------------
-                    | 🔓 Decrypt Sender Name
+                    |  Decrypt Sender Name
                     |--------------------------------------------------------------------------
                     */
                     $sender->name = RSA::decrypt(
@@ -121,7 +121,7 @@ class ContactController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | ✍️ Verify ECC Signature
+                |  Verify ECC Signature
                 |--------------------------------------------------------------------------
                 */
                 $eccPublic = json_decode(
@@ -142,7 +142,7 @@ class ContactController extends Controller
 
                 /*
                 |--------------------------------------------------------------------------
-                | ✅ Attach Results
+                |  Attach Results
                 |--------------------------------------------------------------------------
                 */
                 $message->content = $decrypted;
@@ -162,7 +162,7 @@ class ContactController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | 📤 Return View
+        |  Return View
         |--------------------------------------------------------------------------
         */
         return view(

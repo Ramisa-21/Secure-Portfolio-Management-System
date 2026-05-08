@@ -12,7 +12,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | 🔥 Drop OLD Foreign Key First
+            |  Drop OLD Foreign Key First
             |--------------------------------------------------------------------------
             */
             if (Schema::hasColumn('comments', 'user_id')) {
@@ -26,7 +26,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | 👤 Sender
+            |  Sender
             |--------------------------------------------------------------------------
             */
             $table->foreignId('sender_id')
@@ -36,7 +36,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | 👤 Receiver
+            |  Receiver
             |--------------------------------------------------------------------------
             */
             $table->foreignId('receiver_id')
@@ -46,7 +46,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | 🔑 RSA Key Version
+            |  RSA Key Version
             |--------------------------------------------------------------------------
             */
             $table->integer('key_version')
@@ -60,7 +60,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | 🔥 Remove New Foreign Keys
+            |  Remove New Foreign Keys
             |--------------------------------------------------------------------------
             */
             $table->dropForeign(['sender_id']);
@@ -69,7 +69,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | 🔥 Drop Columns
+            |  Drop Columns
             |--------------------------------------------------------------------------
             */
             $table->dropColumn([
@@ -80,7 +80,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | 🔙 Restore user_id
+            |  Restore user_id
             |--------------------------------------------------------------------------
             */
             $table->foreignId('user_id')

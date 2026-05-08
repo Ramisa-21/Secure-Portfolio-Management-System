@@ -36,14 +36,14 @@ class ProjectController extends Controller
 
         $user = auth()->user();
 
-        // 🔑 Get ACTIVE RSA public key
+        //  Get ACTIVE RSA public key
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('is_active', true)
             ->first();
 
         $public = json_decode($key->public_key, true);
 
-        // 🔐 Encrypt using ACTIVE RSA key
+        //  Encrypt using ACTIVE RSA key
         $project->title = RSA::encrypt(
             $request->title,
             $public[0],
@@ -86,7 +86,7 @@ class ProjectController extends Controller
             $project->image = $path;
         }
 
-        // 🔑 Save RSA key version used
+        //  Save RSA key version used
         $project->key_version = $key->version;
 
         $project->save();
@@ -101,7 +101,7 @@ class ProjectController extends Controller
 
         $user = auth()->user();
 
-        // 🔑 Get correct RSA version
+        //  Get correct RSA version
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('version', $project->key_version)
             ->first();
@@ -110,7 +110,7 @@ class ProjectController extends Controller
             $key->private_key
         );
 
-        // 🔓 Decrypt
+        //  Decrypt
         $project->title = RSA::decrypt(
             $project->title,
             $private[0],
@@ -156,14 +156,14 @@ class ProjectController extends Controller
 
         $user = auth()->user();
 
-        // 🔑 Get ACTIVE RSA key
+        //  Get ACTIVE RSA key
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('is_active', true)
             ->first();
 
         $public = json_decode($key->public_key, true);
 
-        // 🔐 Encrypt using latest RSA key
+        //  Encrypt using latest RSA key
         $project->title = RSA::encrypt(
             $request->title,
             $public[0],
@@ -200,7 +200,7 @@ class ProjectController extends Controller
             );
         }
 
-        // 🔑 Update RSA version
+        //  Update RSA version
         $project->key_version = $key->version;
 
         $project->save();
@@ -215,7 +215,7 @@ class ProjectController extends Controller
 
         $user = auth()->user();
 
-        // 🔑 Get correct RSA version
+        //  Get correct RSA version
         $key = UserRSAKey::where('user_id', $user->id)
             ->where('version', $project->key_version)
             ->first();
@@ -226,7 +226,7 @@ class ProjectController extends Controller
 
         try {
 
-            // 🔓 Decrypt project data
+            //  Decrypt project data
             $project->title = RSA::decrypt(
                 $project->title,
                 $private[0],
